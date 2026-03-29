@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>玉米比价网 - 全网玉米片&玉米棒价格对比</title>
+    <!-- 引入Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入Font Awesome图标 -->
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <!-- 自定义配置 -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        corn: '#F9C74F',
+                        fresh: '#90BE6D',
+                        light: '#F8F9FA',
+                        dark: '#333333'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .shadow-corn {
+                box-shadow: 0 4px 20px rgba(249, 199, 79, 0.2);
+            }
+            .card-hover {
+                transition: all 0.3s ease;
+            }
+            .card-hover:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            }
+        }
+    </style>
+</head>
+<body class="bg-light text-dark font-sans">
+    <!-- 导航栏 -->
+    <header class="sticky top-0 bg-white shadow-md z-50">
+        <div class="container mx-auto px-4 py-3 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <i class="fa fa-shopping-basket text-corn text-2xl"></i>
+                <h1 class="text-xl font-bold text-dark">玉米比价网</h1>
+            </div>
+            <nav class="hidden md:flex gap-6">
+                <a href="#" class="font-medium hover:text-corn transition-colors">首页</a>
+                <a href="#" class="font-medium hover:text-corn transition-colors">玉米片</a>
+                <a href="#" class="font-medium hover:text-corn transition-colors">玉米棒</a>
+                <a href="#" class="font-medium hover:text-corn transition-colors">价格走势</a>
+            </nav>
+            <button class="md:hidden text-dark text-xl">
+                <i class="fa fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- 搜索区域 -->
+    <section class="bg-gradient-to-r from-corn/20 to-fresh/20 py-12">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-[clamp(1.8rem,4vw,2.8rem)] font-bold mb-4">全网玉米零食比价</h2>
+            <p class="text-gray-600 mb-8 max-w-2xl mx-auto">玉米片、玉米棒实时价格对比，帮你买到最划算的零食</p>
+            
+            <div class="max-w-2xl mx-auto relative">
+                <input 
+                    type="text" 
+                    placeholder="搜索玉米片/玉米棒/品牌..." 
+                    class="w-full py-4 px-6 rounded-full shadow-lg focus:outline-none focus:ring-2 focus:ring-corn"
+                >
+                <button class="absolute right-4 top-1/2 -translate-y-1/2 bg-corn hover:bg-corn/90 text-white px-6 py-2 rounded-full transition-colors">
+                    <i class="fa fa-search mr-2"></i>搜索
+                </button>
+            </div>
+            
+            <div class="flex flex-wrap justify-center gap-4 mt-6">
+                <button class="bg-white hover:bg-corn/10 px-6 py-2 rounded-full shadow-sm transition-colors">
+                    全部
+                </button>
+                <button class="bg-white hover:bg-corn/10 px-6 py-2 rounded-full shadow-sm transition-colors">
+                    玉米片
+                </button>
+                <button class="bg-white hover:bg-corn/10 px-6 py-2 rounded-full shadow-sm transition-colors">
+                    玉米棒
+                </button>
+                <button class="bg-white hover:bg-corn/10 px-6 py-2 rounded-full shadow-sm transition-colors">
+                    今日特价
+                </button>
+                <button class="bg-white hover:bg-corn/10 px-6 py-2 rounded-full shadow-sm transition-colors">
+                    销量最高
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 筛选和商品区域 -->
+    <section class="py-12">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col lg:flex-row gap-8">
+                <!-- 筛选侧边栏 -->
+                <div class="lg:w-1/4">
+                    <div class="bg-white rounded-xl shadow-md p-6 sticky top-24">
+                        <h3 class="font-bold text-lg mb-4 flex items-center">
+                            <i class="fa fa-filter text-corn mr-2"></i>筛选条件
+                        </h3>
+                        
+                        <!-- 类型筛选 -->
+                        <div class="mb-6">
+                            <h4 class="font-medium mb-3">商品类型</h4>
+                            <div class="space-y-2">
+                                <label class="flex items-center gap-2 cursor-pointer">
+                                    <input type="checkbox" class="accent-corn" checked>
+                                    <span>玉米片</span>
+                                </label>
+                                <label class="flex items-center gap-2 cursor-pointer">
+                                    <input type="checkbox" class="accent-corn" checked>
+                                    <span>玉米棒</span>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <!-- 价格筛选 -->
+                        <div class="mb-6">
+                            <h4 class="font-medium mb-3">价格区间</h4>
+                            <div class="space-y-2">
+                                <label class="flex items-center gap-2 cursor-pointer">
+                                    <input type="checkbox" class="accent-corn">
+                                    <span>0-10元</span>
+                                </label>
+                                <label class="flex items-center gap-2 cursor-pointer">
+                                    <input type="checkbox" class="accent-corn" checked>
+                                    <span>10-20元</span>
+                                </label>
+                                <label class="flex items-center gap-2 cursor-pointer">
+                                    <input type="checkbox" class="accent-corn">
+                                    <span>20-30元</span>
+                                </label>
+                                <label class="flex items-center gap-2 cursor-pointer">
+                                    <input type="checkbox" class="accent-corn">
+                                    <span>30元以上</span>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <!-- 品牌筛选 -->
+                        <div class="mb-6">
+                            <h4 class="font-medium mb-3">热门品牌</h4>
+                            <div class="space-y-2">
+                                <label class="flex items-center gap-2 cursor-pointer">
+                                    <input type="checkbox" class="accent-corn" checked>
+                                    <span>乐事</span>
+                                </label>
+                                <label class="flex items-center gap-2 cursor-pointer">
+                                    <input type="checkbox" class="accent-corn" checked>
+                                    <span>多力多滋</span>
+                                </label>
+                                <label class="flex items-center gap-2 cursor-pointer">
+                                    <input type="checkbox" class="accent-corn">
+                                    <span>可比克</span>
+                                </label>
+                                <label class="flex items-center gap-2 cursor-pointer">
+                                    <input type="checkbox" class="accent-corn">
+                                    <span>三只松鼠</span>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <button class="w-full bg-corn hover:bg-corn/90 text-white py-2 rounded-lg transition-colors">
+                            应用筛选
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- 商品列表 -->
+                <div class="lg:w-3/4">
+                    <div class="flex justify-between items-center mb-6">
+                        <h3 class="font-bold text-xl">为你找到 <span class="text-corn">24</span> 款商品</h3>
+                        <div class="flex gap-2">
+                            <select class="bg-white border rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-corn">
+                                <option>综合排序</option>
+                                <option>价格从低到高</option>
+                                <option>价格从高到低</option>
+                                <option>销量优先</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <!-- 商品1 -->
+                        <div class="bg-white rounded-xl shadow-md overflow-hidden card-hover">
+                            <div class="relative">
+                                <img src="https://picsum.photos/seed/corn1/400/300" alt="乐事玉米片" class="w-full h-48 object-cover">
+                                <span class="absolute top-3 left-3 bg-corn text-white text-xs px-2 py-1 rounded">玉米片</span>
+                            </div>
+                            <div class="p-4">
+                                <h4 class="font-medium mb-2 line-clamp-2">乐事无限玉米片 原味 100g*3包</h4>
+                                <div class="flex items-center gap-2 mb-2">
+                                    <span class="text-corn font-bold text-xl">¥19.9</span>
+                                    <span class="text-gray-400 line-through text-sm">¥29.9</span>
+                                    <span class="bg-red-100 text-red-500 text-xs px-1 py-0.5 rounded">6.7折</span>
+                                </div>
+                                <div class="flex justify-between items-center text-sm text-gray-500 mb-3">
+                                    <span>京东</span>
+                                    <span>已售 2.3万</span>
+                                </div>
+                                <button class="w-full border border-corn text-corn hover:bg-corn hover:text-white py-2 rounded-lg transition-colors">
+                                    查看详情
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- 商品2 -->
+                        <div class="bg-white rounded-xl shadow-md overflow-hidden card-hover">
+                            <div class="relative">
+                                <img src="https://picsum.photos/seed/corn2/400/300" alt="多力多滋玉米棒" class="w-full h-48 object-cover">
+                                <span class="absolute top-3 left-3 bg-fresh text-white text-xs px-2 py-1 rounded">玉米棒</span>
+                            </div>
+                            <div class="p-4">
+                                <h4 class="font-medium mb-2 line-clamp-2">多力多滋玉米棒 芝士味 60g*5包</h4>
+                                <div class="flex items-center gap-2 mb-2">
+                                    <span class="text-corn font-bold text-xl">¥24.9</span>
+                                    <span class="text-gray-400 line-through text-sm">¥32.9</span>
+                                    <span class="bg-red-100 text-red-500 text-xs px-1 py-0.5 rounded">7.6折</span>
+                                </div>
+                                <div class="flex justify-between items-center text-sm text-gray-500 mb-3">
+                                    <span>淘宝</span>
+                                    <span>已售 1.8万</span>
+                                </div>
+                                <button class="w-full border border-corn text-corn hover:bg-corn hover:text-white py-2 rounded-lg transition-colors">
+                                    查看详情
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- 商品3 -->
+                        <div class="bg-white rounded-xl shadow-md overflow-hidden card-hover">
+                            <div class="relative">
+                                <img src="https://picsum.photos/seed/corn3/400/300" alt="乐事玉米棒" class="w-full h-48 object-cover">
+                                <span class="absolute top-3 left-3 bg-fresh text-white text-xs px-2 py-1 rounded">玉米棒</span>
+                            </div>
+                            <div class="p-4">
+                                <h4 class="font-medium mb-2 line-clamp-2">乐事玉米棒 烧烤味 80g*4包</h4>
+                                <div class="flex items-center gap-2 mb-2">
+                                    <span class="text-corn font-bold text-xl">¥22.9</span>
+                                    <span class="text-gray-400 line-through text-sm">¥29.9</span>
+                                    <span class="bg-red-100 text-red-500 text-xs px-1 py-0.5 rounded">7.7折</span>
+                                </div>
+                                <div class="flex justify-between items-center text-sm text-gray-500 mb-3">
+                                    <span>拼多多</span>
+                                    <span>已售 3.5万</span>
+                                </div>
+                                <button class="w-full border border-corn text-corn hover:bg-corn hover:text-white py-2 rounded-lg transition-colors">
+                                    查看详情
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- 商品4 -->
+                        <div class="bg-white rounded-xl shadow-md overflow-hidden card-hover">
+                            <div class="relative">
+                                <img src="https://picsum.photos/seed/corn4/400/300" alt="多力多滋玉米片" class="w-full h-48 object-cover">
+                                <span class="absolute top-3 left-3 bg-corn text-white text-xs px-2 py-1 rounded">玉米片</span>
+                            </div>
+                            <div class="p-4">
+                                <h4 class="font-medium mb-2 line-clamp-2">多力多滋玉米片 超浓芝士 150g*2包</h4>
+                                <div class="flex items-center gap-2 mb-2">
+                                    <span class="text-corn font-bold text-xl">¥18.9</span>
+                                    <span class="text-gray-400 line-through text-sm">¥25.9</span>
+                                    <span class="bg-red-100 text-red-500 text-xs px-1 py-0.5 rounded">7.3折</span>
+                                </div>
+                                <div class="flex justify-between items-center text-sm text-gray-500 mb-3">
+                                    <span>天猫超市</span>
+                                    <span>已售 4.2万</span>
+                                </div>
+                                <button class="w-full border border-corn text-corn hover:bg-corn hover:text-white py-2 rounded-lg transition-colors">
+                                    查看详情
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- 商品5 -->
+                        <div class="bg-white rounded-xl shadow-md overflow-hidden card-hover">
+                            <div class="relative">
+                                <img src="https://picsum.photos/seed/corn5/400/300" alt="可比克玉米片" class="w-full h-48 object-cover">
+                                <span class="absolute top-3 left-3 bg-corn text-white text-xs px-2 py-1 rounded">玉米片</span>
+                            </div>
+                            <div class="p-4">
+                                <h4 class="font-medium mb-2 line-clamp-2">可比克玉米片 香辣味 70g*6包</h4>
+                                <div class="flex items-center gap-2 mb-2">
+                                    <span class="text-corn font-bold text-xl">¥26.9</span>
+                                    <span class="text-gray-400 line-through text-sm">¥35.9</span>
+                                    <span class="bg-red-100 text-red-500 text-xs px-1 py-0.5 rounded">7.5折</span>
+                                </div>
+                                <div class="flex justify-between items-center text-sm text-gray-500 mb-3">
+                                    <span>京东</span>
+                                    <span>已售 1.1万</span>
+                                </div>
+                                <button class="w-full border border-corn text-corn hover:bg-corn hover:text-white py-2 rounded-lg transition-colors">
+                                    查看详情
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- 商品6 -->
+                        <div class="bg-white rounded-xl shadow-md overflow-hidden card-hover">
+                            <div class="relative">
+                                <img src="https://picsum.photos/seed/corn6/400/300" alt="三只松鼠玉米棒" class="w-full h-48 object-cover">
+                                <span class="absolute top-3 left-3 bg-fresh text-white text-xs px-2 py-1 rounded">玉米棒</span>
+                            </div>
+                            <div class="p-4">
+                                <h4 class="font-medium mb-2 line-clamp-2">三只松鼠玉米棒 咸蛋黄味 100g*3包</h4>
+                                <div class="flex items-center gap-2 mb-2">
+                                    <span class="text-corn font-bold text-xl">¥21.9</span>
+                                    <span class="text-gray-400 line-through text-sm">¥29.9</span>
+                                    <span class="bg-red-100 text-red-500 text-xs px-1 py-0.5 rounded">7.3折</span>
+                                </div>
+                                <div class="flex justify-between items-center text-sm text-gray-500 mb-3">
+                                    <span>抖音商城</span>
+                                    <span>已售 5.6万</span>
+                                </div>
+                                <button class="w-full border border-corn text-corn hover:bg-corn hover:text-white py-2 rounded-lg transition-colors">
+                                    查看详情
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 分页 -->
+                    <div class="flex justify-center mt-10">
+                        <div class="flex gap-2">
+                            <button class="w-10 h-10 flex items-center justify-center border rounded-lg hover:bg-corn hover:text-white transition-colors">
+                                <i class="fa fa-chevron-left"></i>
+                            </button>
+                            <button class="w-10 h-10 flex items-center justify-center border border-corn bg-corn text-white rounded-lg">1</button>
+                            <button class="w-10 h-10 flex items-center justify-center border rounded-lg hover:bg-corn hover:text-white transition-colors">2</button>
+                            <button class="w-10 h-10 flex items-center justify-center border rounded-lg hover:bg-corn hover:text-white transition-colors">3</button>
+                            <button class="w-10 h-10 flex items-center justify-center border rounded-lg hover:bg-corn hover:text-white transition-colors">
+                                <i class="fa fa-chevron-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 底部 -->
+    <footer class="bg-dark text-white py-10">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-6 md:mb-0">
+                    <div class="flex items-center gap-2 mb-2">
+                        <i class="fa fa-shopping-basket text-corn text-2xl"></i>
+                        <h2 class="text-xl font-bold">玉米比价网</h2>
+                    </div>
+                    <p class="text-gray-400 text-sm">全网玉米零食价格实时对比，省钱一步到位</p>
+                </div>
+                <div class="flex gap-8">
+                    <a href="#" class="hover:text-corn transition-colors">关于我们</a>
+                    <a href="#" class="hover:text-corn transition-colors">使用帮助</a>
+                    <a href="#" class="hover:text-corn transition-colors">隐私政策</a>
+                    <a href="#" class="hover:text-corn transition-colors">联系我们</a>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400 text-sm">
+                © 2024 玉米比价网 版权所有
+            </div>
+        </div>
+    </footer>
+
+    <!-- 简单交互脚本 -->
+    <script>
+        // 移动端菜单切换
+        const menuBtn = document.querySelector('.fa-bars').parentElement;
+        const nav = document.querySelector('nav');
+        
+        menuBtn.addEventListener('click', () => {
+            nav.classList.toggle('hidden');
+            nav.classList.toggle('flex');
+            nav.classList.toggle('flex-col');
+            nav.classList.toggle('absolute');
+            nav.classList.toggle('top-full');
+            nav.classList.toggle('left-0');
+            nav.classList.toggle('w-full');
+            nav.classList.toggle('bg-white');
+            nav.classList.toggle('shadow-md');
+            nav.classList.toggle('p-4');
+        });
+        
+        // 商品卡片悬停效果已通过CSS实现
+    </script>
+</body>
+</html>
